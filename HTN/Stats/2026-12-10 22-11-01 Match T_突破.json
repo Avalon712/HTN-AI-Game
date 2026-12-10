@@ -1,0 +1,1201 @@
+{
+    "name": "2026-12-10 22-11-01 Match T_突破",
+    "domainName": "Match",
+    "domainGuid": "b37f7fdeca6a18a4da92109069068038",
+    "domainHash": "BC5C980273F0FFC37840B2557517F85D0EBFB43F10C06435149A614C19CD2F4B",
+    "gameObject": "T_突破",
+    "plans": [
+        {
+            "success": true,
+            "elapsedMs": "2.302",
+            "outcome": 2,
+            "failedTask": "MoveToGoal",
+            "failureReason": "Precondition not satisfied",
+            "plannedAtMs": "2756931.760",
+            "world": [
+                {
+                    "tag": "Bot",
+                    "key": "Alive",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "AtGoal",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "BombCarrier",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "CanDefuse",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "CanPlant",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "HasSmoke",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "HasTarget",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "HoldReady",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "LowHp",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "NeedRotate",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "Role",
+                    "type": "Byte",
+                    "raw": 0,
+                    "value": "0"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "RoundLive",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "RouteDone",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "ShouldSmoke",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                }
+            ],
+            "chain": [
+                {
+                    "compound": "Root",
+                    "methodIndex": 9,
+                    "method": "Advance"
+                }
+            ],
+            "tasks": [
+                {
+                    "name": "MoveToGoal",
+                    "preconditions": [
+                        "Bot.Alive == true",
+                        "Bot.RoundLive == true",
+                        "Bot.AtGoal == false",
+                        "Bot.HasTarget == false"
+                    ],
+                    "effects": [
+                        "AtGoal true"
+                    ]
+                }
+            ]
+        },
+        {
+            "success": true,
+            "elapsedMs": "0.017",
+            "outcome": 2,
+            "failedTask": "MoveToGoal",
+            "failureReason": "Precondition not satisfied",
+            "plannedAtMs": "2762085.299",
+            "world": [
+                {
+                    "tag": "Bot",
+                    "key": "Alive",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "AtGoal",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "BombCarrier",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "CanDefuse",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "CanPlant",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "HasSmoke",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "HasTarget",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "HoldReady",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "LowHp",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "NeedRotate",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "Role",
+                    "type": "Byte",
+                    "raw": 0,
+                    "value": "0"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "RoundLive",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "RouteDone",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "ShouldSmoke",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                }
+            ],
+            "chain": [
+                {
+                    "compound": "Root",
+                    "methodIndex": 10,
+                    "method": "Commit"
+                }
+            ],
+            "tasks": [
+                {
+                    "name": "ChooseGoal",
+                    "preconditions": [
+                        "Bot.Alive == true",
+                        "Bot.RoundLive == true"
+                    ],
+                    "effects": [
+                        "AtGoal false"
+                    ]
+                },
+                {
+                    "name": "MoveToGoal",
+                    "preconditions": [
+                        "Bot.Alive == true",
+                        "Bot.RoundLive == true",
+                        "Bot.AtGoal == false",
+                        "Bot.HasTarget == false"
+                    ],
+                    "effects": [
+                        "AtGoal true"
+                    ]
+                }
+            ]
+        },
+        {
+            "success": true,
+            "elapsedMs": "0.016",
+            "outcome": 2,
+            "failedTask": "MoveToGoal",
+            "failureReason": "Precondition not satisfied",
+            "plannedAtMs": "2769079.811",
+            "world": [
+                {
+                    "tag": "Bot",
+                    "key": "Alive",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "AtGoal",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "BombCarrier",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "CanDefuse",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "CanPlant",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "HasSmoke",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "HasTarget",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "HoldReady",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "LowHp",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "NeedRotate",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "Role",
+                    "type": "Byte",
+                    "raw": 0,
+                    "value": "0"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "RoundLive",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "RouteDone",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "ShouldSmoke",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                }
+            ],
+            "chain": [
+                {
+                    "compound": "Root",
+                    "methodIndex": 10,
+                    "method": "Commit"
+                }
+            ],
+            "tasks": [
+                {
+                    "name": "ChooseGoal",
+                    "preconditions": [
+                        "Bot.Alive == true",
+                        "Bot.RoundLive == true"
+                    ],
+                    "effects": [
+                        "AtGoal false"
+                    ]
+                },
+                {
+                    "name": "MoveToGoal",
+                    "preconditions": [
+                        "Bot.Alive == true",
+                        "Bot.RoundLive == true",
+                        "Bot.AtGoal == false",
+                        "Bot.HasTarget == false"
+                    ],
+                    "effects": [
+                        "AtGoal true"
+                    ]
+                }
+            ]
+        },
+        {
+            "success": true,
+            "elapsedMs": "0.015",
+            "outcome": 2,
+            "failedTask": "MoveToGoal",
+            "failureReason": "Precondition not satisfied",
+            "plannedAtMs": "2774259.793",
+            "world": [
+                {
+                    "tag": "Bot",
+                    "key": "Alive",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "AtGoal",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "BombCarrier",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "CanDefuse",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "CanPlant",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "HasSmoke",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "HasTarget",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "HoldReady",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "LowHp",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "NeedRotate",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "Role",
+                    "type": "Byte",
+                    "raw": 0,
+                    "value": "0"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "RoundLive",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "RouteDone",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "ShouldSmoke",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                }
+            ],
+            "chain": [
+                {
+                    "compound": "Root",
+                    "methodIndex": 10,
+                    "method": "Commit"
+                }
+            ],
+            "tasks": [
+                {
+                    "name": "ChooseGoal",
+                    "preconditions": [
+                        "Bot.Alive == true",
+                        "Bot.RoundLive == true"
+                    ],
+                    "effects": [
+                        "AtGoal false"
+                    ]
+                },
+                {
+                    "name": "MoveToGoal",
+                    "preconditions": [
+                        "Bot.Alive == true",
+                        "Bot.RoundLive == true",
+                        "Bot.AtGoal == false",
+                        "Bot.HasTarget == false"
+                    ],
+                    "effects": [
+                        "AtGoal true"
+                    ]
+                }
+            ]
+        },
+        {
+            "success": true,
+            "elapsedMs": "0.016",
+            "outcome": 2,
+            "failedTask": "MoveToGoal",
+            "failureReason": "Precondition not satisfied",
+            "plannedAtMs": "2777651.408",
+            "world": [
+                {
+                    "tag": "Bot",
+                    "key": "Alive",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "AtGoal",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "BombCarrier",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "CanDefuse",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "CanPlant",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "HasSmoke",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "HasTarget",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "HoldReady",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "LowHp",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "NeedRotate",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "Role",
+                    "type": "Byte",
+                    "raw": 0,
+                    "value": "0"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "RoundLive",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "RouteDone",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "ShouldSmoke",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                }
+            ],
+            "chain": [
+                {
+                    "compound": "Root",
+                    "methodIndex": 10,
+                    "method": "Commit"
+                }
+            ],
+            "tasks": [
+                {
+                    "name": "ChooseGoal",
+                    "preconditions": [
+                        "Bot.Alive == true",
+                        "Bot.RoundLive == true"
+                    ],
+                    "effects": [
+                        "AtGoal false"
+                    ]
+                },
+                {
+                    "name": "MoveToGoal",
+                    "preconditions": [
+                        "Bot.Alive == true",
+                        "Bot.RoundLive == true",
+                        "Bot.AtGoal == false",
+                        "Bot.HasTarget == false"
+                    ],
+                    "effects": [
+                        "AtGoal true"
+                    ]
+                }
+            ]
+        },
+        {
+            "success": true,
+            "elapsedMs": "0.015",
+            "outcome": 2,
+            "failedTask": "ShootEnemy",
+            "failureReason": "Precondition not satisfied",
+            "plannedAtMs": "2779201.286",
+            "world": [
+                {
+                    "tag": "Bot",
+                    "key": "Alive",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "AtGoal",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "BombCarrier",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "CanDefuse",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "CanPlant",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "HasSmoke",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "HasTarget",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "HoldReady",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "LowHp",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "NeedRotate",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "Role",
+                    "type": "Byte",
+                    "raw": 0,
+                    "value": "0"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "RoundLive",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "RouteDone",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "ShouldSmoke",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                }
+            ],
+            "chain": [
+                {
+                    "compound": "Root",
+                    "methodIndex": 2,
+                    "method": "Engage"
+                }
+            ],
+            "tasks": [
+                {
+                    "name": "ShootEnemy",
+                    "preconditions": [
+                        "Bot.Alive == true",
+                        "Bot.RoundLive == true",
+                        "Bot.HasTarget == true"
+                    ],
+                    "effects": []
+                }
+            ]
+        },
+        {
+            "success": true,
+            "elapsedMs": "0.010",
+            "outcome": 2,
+            "failedTask": "ShootEnemy",
+            "failureReason": "Precondition not satisfied",
+            "plannedAtMs": "2779223.181",
+            "world": [
+                {
+                    "tag": "Bot",
+                    "key": "Alive",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "AtGoal",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "BombCarrier",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "CanDefuse",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "CanPlant",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "HasSmoke",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "HasTarget",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "HoldReady",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "LowHp",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "NeedRotate",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "Role",
+                    "type": "Byte",
+                    "raw": 0,
+                    "value": "0"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "RoundLive",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "RouteDone",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "ShouldSmoke",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                }
+            ],
+            "chain": [
+                {
+                    "compound": "Root",
+                    "methodIndex": 2,
+                    "method": "Engage"
+                }
+            ],
+            "tasks": [
+                {
+                    "name": "ShootEnemy",
+                    "preconditions": [
+                        "Bot.Alive == true",
+                        "Bot.RoundLive == true",
+                        "Bot.HasTarget == true"
+                    ],
+                    "effects": []
+                }
+            ]
+        },
+        {
+            "success": true,
+            "elapsedMs": "0.013",
+            "outcome": 2,
+            "failedTask": "MoveToGoal",
+            "failureReason": "Precondition not satisfied",
+            "plannedAtMs": "2779498.647",
+            "world": [
+                {
+                    "tag": "Bot",
+                    "key": "Alive",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "AtGoal",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "BombCarrier",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "CanDefuse",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "CanPlant",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "HasSmoke",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "HasTarget",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "HoldReady",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "LowHp",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "NeedRotate",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "Role",
+                    "type": "Byte",
+                    "raw": 0,
+                    "value": "0"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "RoundLive",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "RouteDone",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "ShouldSmoke",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                }
+            ],
+            "chain": [
+                {
+                    "compound": "Root",
+                    "methodIndex": 9,
+                    "method": "Advance"
+                }
+            ],
+            "tasks": [
+                {
+                    "name": "MoveToGoal",
+                    "preconditions": [
+                        "Bot.Alive == true",
+                        "Bot.RoundLive == true",
+                        "Bot.AtGoal == false",
+                        "Bot.HasTarget == false"
+                    ],
+                    "effects": [
+                        "AtGoal true"
+                    ]
+                }
+            ]
+        },
+        {
+            "success": true,
+            "elapsedMs": "0.015",
+            "outcome": 0,
+            "failedTask": "",
+            "failureReason": "",
+            "plannedAtMs": "2779785.194",
+            "world": [
+                {
+                    "tag": "Bot",
+                    "key": "Alive",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "AtGoal",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "BombCarrier",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "CanDefuse",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "CanPlant",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "HasSmoke",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "HasTarget",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "HoldReady",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "LowHp",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "NeedRotate",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "Role",
+                    "type": "Byte",
+                    "raw": 0,
+                    "value": "0"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "RoundLive",
+                    "type": "Bool",
+                    "raw": 1,
+                    "value": "true"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "RouteDone",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                },
+                {
+                    "tag": "Bot",
+                    "key": "ShouldSmoke",
+                    "type": "Bool",
+                    "raw": 0,
+                    "value": "false"
+                }
+            ],
+            "chain": [
+                {
+                    "compound": "Root",
+                    "methodIndex": 2,
+                    "method": "Engage"
+                }
+            ],
+            "tasks": [
+                {
+                    "name": "ShootEnemy",
+                    "preconditions": [
+                        "Bot.Alive == true",
+                        "Bot.RoundLive == true",
+                        "Bot.HasTarget == true"
+                    ],
+                    "effects": []
+                }
+            ]
+        }
+    ]
+}

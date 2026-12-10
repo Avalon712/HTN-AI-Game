@@ -1,0 +1,96 @@
+﻿{
+    "exportPath": "Assets/Scripts/WorldKeys.g.cs",
+    "exportNamespace": "Game",
+    "tags": [
+        {
+            "id": 0,
+            "name": "Bot",
+            "keys": [
+                {
+                    "index": 0,
+                    "name": "Alive",
+                    "dataType": "Bool",
+                    "comment": "自己还活着"
+                },
+                {
+                    "index": 1,
+                    "name": "HasTarget",
+                    "dataType": "Bool",
+                    "comment": "视线里有敌人"
+                },
+                {
+                    "index": 2,
+                    "name": "LowHp",
+                    "dataType": "Bool",
+                    "comment": "血量过低，需要后撤"
+                },
+                {
+                    "index": 3,
+                    "name": "Role",
+                    "dataType": "Byte",
+                    "comment": "0突破 1辅助 2狙击 3潜伏"
+                },
+                {
+                    "index": 4,
+                    "name": "AtGoal",
+                    "dataType": "Bool",
+                    "comment": "已经到达当前路点"
+                },
+                {
+                    "index": 5,
+                    "name": "RouteDone",
+                    "dataType": "Bool",
+                    "comment": "本条路线已经走完"
+                },
+                {
+                    "index": 6,
+                    "name": "BombCarrier",
+                    "dataType": "Bool",
+                    "comment": "身上带着炸弹"
+                },
+                {
+                    "index": 7,
+                    "name": "CanPlant",
+                    "dataType": "Bool",
+                    "comment": "可以在包点安装炸弹"
+                },
+                {
+                    "index": 8,
+                    "name": "CanDefuse",
+                    "dataType": "Bool",
+                    "comment": "可以拆弹"
+                },
+                {
+                    "index": 9,
+                    "name": "ShouldSmoke",
+                    "dataType": "Bool",
+                    "comment": "辅助该在这里丢烟"
+                },
+                {
+                    "index": 10,
+                    "name": "HasSmoke",
+                    "dataType": "Bool",
+                    "comment": "还剩烟雾弹"
+                },
+                {
+                    "index": 11,
+                    "name": "HoldReady",
+                    "dataType": "Bool",
+                    "comment": "狙击手已经架在长枪位"
+                },
+                {
+                    "index": 12,
+                    "name": "NeedRotate",
+                    "dataType": "Bool",
+                    "comment": "需要转点或回防炸弹"
+                },
+                {
+                    "index": 13,
+                    "name": "RoundLive",
+                    "dataType": "Bool",
+                    "comment": "回合进行中"
+                }
+            ]
+        }
+    ]
+}

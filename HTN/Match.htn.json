@@ -1,0 +1,302 @@
+{
+  "domain": "Match",
+  "worldKeys": [
+    { "tag": "Bot", "name": "Alive", "dataType": "Bool", "comment": "自己还活着" },
+    { "tag": "Bot", "name": "HasTarget", "dataType": "Bool", "comment": "视线里有敌人" },
+    { "tag": "Bot", "name": "LowHp", "dataType": "Bool", "comment": "血量过低，需要后撤" },
+    { "tag": "Bot", "name": "Role", "dataType": "Byte", "comment": "0突破 1辅助 2狙击 3潜伏" },
+    { "tag": "Bot", "name": "AtGoal", "dataType": "Bool", "comment": "已经到达当前路点" },
+    { "tag": "Bot", "name": "RouteDone", "dataType": "Bool", "comment": "本条路线已经走完" },
+    { "tag": "Bot", "name": "BombCarrier", "dataType": "Bool", "comment": "身上带着炸弹" },
+    { "tag": "Bot", "name": "CanPlant", "dataType": "Bool", "comment": "可以在包点安装炸弹" },
+    { "tag": "Bot", "name": "CanDefuse", "dataType": "Bool", "comment": "可以拆弹" },
+    { "tag": "Bot", "name": "ShouldSmoke", "dataType": "Bool", "comment": "辅助该在这里丢烟" },
+    { "tag": "Bot", "name": "HasSmoke", "dataType": "Bool", "comment": "还剩烟雾弹" },
+    { "tag": "Bot", "name": "HoldReady", "dataType": "Bool", "comment": "狙击手已经架在长枪位" },
+    { "tag": "Bot", "name": "NeedRotate", "dataType": "Bool", "comment": "需要转点或回防炸弹" },
+    { "tag": "Bot", "name": "RoundLive", "dataType": "Bool", "comment": "回合进行中" }
+  ],
+  "primitives": [
+    {
+      "name": "ShootEnemy",
+      "summary": "朝可见敌人开火，直到目标消失或被击倒。",
+      "preconditions": [
+        { "key": "Bot.Alive", "op": "Equal", "value": "true" },
+        { "key": "Bot.RoundLive", "op": "Equal", "value": "true" },
+        { "key": "Bot.HasTarget", "op": "Equal", "value": "true" }
+      ],
+      "effects": []
+    },
+    {
+      "name": "Retreat",
+      "summary": "血量过低时退回上一个掩体。",
+      "preconditions": [
+        { "key": "Bot.Alive", "op": "Equal", "value": "true" },
+        { "key": "Bot.RoundLive", "op": "Equal", "value": "true" },
+        { "key": "Bot.LowHp", "op": "Equal", "value": "true" }
+      ],
+      "effects": []
+    },
+    {
+      "name": "ThrowSmoke",
+      "summary": "辅助在路口丢出烟雾，遮住敌人视线。",
+      "preconditions": [
+        { "key": "Bot.Alive", "op": "Equal", "value": "true" },
+        { "key": "Bot.RoundLive", "op": "Equal", "value": "true" },
+        { "key": "Bot.HasSmoke", "op": "Equal", "value": "true" },
+        { "key": "Bot.ShouldSmoke", "op": "Equal", "value": "true" }
+      ],
+      "effects": [
+        { "key": "Bot.HasSmoke", "type": "Set", "value": "false" },
+        { "key": "Bot.ShouldSmoke", "type": "Set", "value": "false" }
+      ]
+    },
+    {
+      "name": "PlantBomb",
+      "summary": "在包点安装炸弹。被打到或看到敌人时中断。",
+      "preconditions": [
+        { "key": "Bot.Alive", "op": "Equal", "value": "true" },
+        { "key": "Bot.RoundLive", "op": "Equal", "value": "true" },
+        { "key": "Bot.CanPlant", "op": "Equal", "value": "true" },
+        { "key": "Bot.HasTarget", "op": "Equal", "value": "false" },
+        { "key": "Bot.LowHp", "op": "Equal", "value": "false" }
+      ],
+      "effects": [
+        { "key": "Bot.CanPlant", "type": "Set", "value": "false" }
+      ]
+    },
+    {
+      "name": "DefuseBomb",
+      "summary": "拆除已安装的炸弹。看到敌人时中断。",
+      "preconditions": [
+        { "key": "Bot.Alive", "op": "Equal", "value": "true" },
+        { "key": "Bot.RoundLive", "op": "Equal", "value": "true" },
+        { "key": "Bot.CanDefuse", "op": "Equal", "value": "true" },
+        { "key": "Bot.HasTarget", "op": "Equal", "value": "false" }
+      ],
+      "effects": [
+        { "key": "Bot.CanDefuse", "type": "Set", "value": "false" }
+      ]
+    },
+    {
+      "name": "HoldAngle",
+      "summary": "狙击手在长枪位架枪，直到发现敌人或需要转点。",
+      "preconditions": [
+        { "key": "Bot.Alive", "op": "Equal", "value": "true" },
+        { "key": "Bot.RoundLive", "op": "Equal", "value": "true" },
+        { "key": "Bot.HoldReady", "op": "Equal", "value": "true" },
+        { "key": "Bot.HasTarget", "op": "Equal", "value": "false" }
+      ],
+      "effects": []
+    },
+    {
+      "name": "WatchFlank",
+      "summary": "潜伏者在侧翼短暂停下观察，然后继续绕后。",
+      "preconditions": [
+        { "key": "Bot.Alive", "op": "Equal", "value": "true" },
+        { "key": "Bot.RoundLive", "op": "Equal", "value": "true" },
+        { "key": "Bot.AtGoal", "op": "Equal", "value": "true" },
+        { "key": "Bot.HasTarget", "op": "Equal", "value": "false" },
+        { "key": "Bot.NeedRotate", "op": "Equal", "value": "false" }
+      ],
+      "effects": [
+        { "key": "Bot.AtGoal", "type": "Set", "value": "false" }
+      ]
+    },
+    {
+      "name": "MoveToGoal",
+      "summary": "沿当前路点前进。看到敌人时这条计划会中断。",
+      "preconditions": [
+        { "key": "Bot.Alive", "op": "Equal", "value": "true" },
+        { "key": "Bot.RoundLive", "op": "Equal", "value": "true" },
+        { "key": "Bot.AtGoal", "op": "Equal", "value": "false" },
+        { "key": "Bot.HasTarget", "op": "Equal", "value": "false" }
+      ],
+      "effects": [
+        { "key": "Bot.AtGoal", "type": "Set", "value": "true" }
+      ]
+    },
+    {
+      "name": "ChooseGoal",
+      "summary": "按职业和战况选择下一个路点，转点时改走炸弹方向。",
+      "preconditions": [
+        { "key": "Bot.Alive", "op": "Equal", "value": "true" },
+        { "key": "Bot.RoundLive", "op": "Equal", "value": "true" }
+      ],
+      "effects": [
+        { "key": "Bot.AtGoal", "type": "Set", "value": "false" }
+      ]
+    },
+    {
+      "name": "HoldSite",
+      "summary": "到达阵地后站住，观察包点或路口。",
+      "preconditions": [
+        { "key": "Bot.Alive", "op": "Equal", "value": "true" },
+        { "key": "Bot.RoundLive", "op": "Equal", "value": "true" },
+        { "key": "Bot.AtGoal", "op": "Equal", "value": "true" },
+        { "key": "Bot.RouteDone", "op": "Equal", "value": "true" },
+        { "key": "Bot.HasTarget", "op": "Equal", "value": "false" },
+        { "key": "Bot.NeedRotate", "op": "Equal", "value": "false" }
+      ],
+      "effects": []
+    }
+  ],
+  "sensors": [
+    {
+      "name": "BotSense",
+      "summary": "把血量、视野、职业、路点和炸弹状态写回世界状态。",
+      "worldKeys": [
+        "Bot.Alive",
+        "Bot.HasTarget",
+        "Bot.LowHp",
+        "Bot.Role",
+        "Bot.AtGoal",
+        "Bot.RouteDone",
+        "Bot.BombCarrier",
+        "Bot.CanPlant",
+        "Bot.CanDefuse",
+        "Bot.ShouldSmoke",
+        "Bot.HasSmoke",
+        "Bot.HoldReady",
+        "Bot.NeedRotate"
+      ]
+    },
+    {
+      "name": "RoundSense",
+      "summary": "回合是否仍在进行。",
+      "worldKeys": [ "Bot.RoundLive" ]
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Root",
+      "methods": [
+        {
+          "name": "Recover",
+          "preconditions": [
+            { "key": "Bot.Alive", "op": "Equal", "value": "true" },
+            { "key": "Bot.RoundLive", "op": "Equal", "value": "true" },
+            { "key": "Bot.LowHp", "op": "Equal", "value": "true" }
+          ],
+          "tasks": [ "Retreat" ]
+        },
+        {
+          "name": "Conceal",
+          "preconditions": [
+            { "key": "Bot.Alive", "op": "Equal", "value": "true" },
+            { "key": "Bot.RoundLive", "op": "Equal", "value": "true" },
+            { "key": "Bot.Role", "op": "Equal", "value": "1" },
+            { "key": "Bot.HasSmoke", "op": "Equal", "value": "true" },
+            { "key": "Bot.ShouldSmoke", "op": "Equal", "value": "true" }
+          ],
+          "tasks": [ "ThrowSmoke" ]
+        },
+        {
+          "name": "Engage",
+          "preconditions": [
+            { "key": "Bot.Alive", "op": "Equal", "value": "true" },
+            { "key": "Bot.RoundLive", "op": "Equal", "value": "true" },
+            { "key": "Bot.HasTarget", "op": "Equal", "value": "true" }
+          ],
+          "tasks": [ "ShootEnemy" ]
+        },
+        {
+          "name": "Plant",
+          "preconditions": [
+            { "key": "Bot.Alive", "op": "Equal", "value": "true" },
+            { "key": "Bot.RoundLive", "op": "Equal", "value": "true" },
+            { "key": "Bot.CanPlant", "op": "Equal", "value": "true" }
+          ],
+          "tasks": [ "PlantBomb" ]
+        },
+        {
+          "name": "Defuse",
+          "preconditions": [
+            { "key": "Bot.Alive", "op": "Equal", "value": "true" },
+            { "key": "Bot.RoundLive", "op": "Equal", "value": "true" },
+            { "key": "Bot.CanDefuse", "op": "Equal", "value": "true" }
+          ],
+          "tasks": [ "DefuseBomb" ]
+        },
+        {
+          "name": "RotateMove",
+          "preconditions": [
+            { "key": "Bot.Alive", "op": "Equal", "value": "true" },
+            { "key": "Bot.RoundLive", "op": "Equal", "value": "true" },
+            { "key": "Bot.NeedRotate", "op": "Equal", "value": "true" },
+            { "key": "Bot.AtGoal", "op": "Equal", "value": "false" }
+          ],
+          "tasks": [ "MoveToGoal" ]
+        },
+        {
+          "name": "RotatePick",
+          "preconditions": [
+            { "key": "Bot.Alive", "op": "Equal", "value": "true" },
+            { "key": "Bot.RoundLive", "op": "Equal", "value": "true" },
+            { "key": "Bot.NeedRotate", "op": "Equal", "value": "true" },
+            { "key": "Bot.AtGoal", "op": "Equal", "value": "true" }
+          ],
+          "tasks": [ "ChooseGoal", "MoveToGoal" ]
+        },
+        {
+          "name": "Anchor",
+          "preconditions": [
+            { "key": "Bot.Alive", "op": "Equal", "value": "true" },
+            { "key": "Bot.RoundLive", "op": "Equal", "value": "true" },
+            { "key": "Bot.Role", "op": "Equal", "value": "2" },
+            { "key": "Bot.HoldReady", "op": "Equal", "value": "true" },
+            { "key": "Bot.HasTarget", "op": "Equal", "value": "false" }
+          ],
+          "tasks": [ "HoldAngle" ]
+        },
+        {
+          "name": "Lurk",
+          "preconditions": [
+            { "key": "Bot.Alive", "op": "Equal", "value": "true" },
+            { "key": "Bot.RoundLive", "op": "Equal", "value": "true" },
+            { "key": "Bot.Role", "op": "Equal", "value": "3" },
+            { "key": "Bot.AtGoal", "op": "Equal", "value": "true" },
+            { "key": "Bot.HasTarget", "op": "Equal", "value": "false" },
+            { "key": "Bot.NeedRotate", "op": "Equal", "value": "false" }
+          ],
+          "tasks": [ "WatchFlank" ]
+        },
+        {
+          "name": "Advance",
+          "preconditions": [
+            { "key": "Bot.Alive", "op": "Equal", "value": "true" },
+            { "key": "Bot.RoundLive", "op": "Equal", "value": "true" },
+            { "key": "Bot.AtGoal", "op": "Equal", "value": "false" },
+            { "key": "Bot.HasTarget", "op": "Equal", "value": "false" },
+            { "key": "Bot.LowHp", "op": "Equal", "value": "false" }
+          ],
+          "tasks": [ "MoveToGoal" ]
+        },
+        {
+          "name": "Commit",
+          "preconditions": [
+            { "key": "Bot.Alive", "op": "Equal", "value": "true" },
+            { "key": "Bot.RoundLive", "op": "Equal", "value": "true" },
+            { "key": "Bot.AtGoal", "op": "Equal", "value": "true" },
+            { "key": "Bot.RouteDone", "op": "Equal", "value": "false" },
+            { "key": "Bot.HasTarget", "op": "Equal", "value": "false" },
+            { "key": "Bot.NeedRotate", "op": "Equal", "value": "false" }
+          ],
+          "tasks": [ "ChooseGoal", "MoveToGoal" ]
+        },
+        {
+          "name": "Post",
+          "preconditions": [
+            { "key": "Bot.Alive", "op": "Equal", "value": "true" },
+            { "key": "Bot.RoundLive", "op": "Equal", "value": "true" },
+            { "key": "Bot.AtGoal", "op": "Equal", "value": "true" },
+            { "key": "Bot.RouteDone", "op": "Equal", "value": "true" },
+            { "key": "Bot.HasTarget", "op": "Equal", "value": "false" },
+            { "key": "Bot.NeedRotate", "op": "Equal", "value": "false" }
+          ],
+          "tasks": [ "HoldSite" ]
+        }
+      ]
+    }
+  ]
+}

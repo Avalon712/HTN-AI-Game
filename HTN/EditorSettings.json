@@ -1,0 +1,30 @@
+{
+    "domainAssetRoot": "Assets/Resources",
+    "lastDomainPath": "Assets/Resources/Match.asset",
+    "inspectorVisible": true,
+    "taskTab": 0,
+    "domainTab": 0,
+    "leftPaneTab": 0,
+    "domainRegionH": 401.6000061035156,
+    "taskRegionH": 281.6000061035156,
+    "sensorRegionH": 120.0,
+    "graphBgColor": "",
+    "validityAuto": false,
+    "floatingInspectorX": 961.5999755859375,
+    "floatingInspectorY": 5.599998474121094,
+    "floatingInspectorW": 340.0,
+    "floatingInspectorH": 524.7999877929688,
+    "floatingInspectorCollapsed": true,
+    "simWorldH": 427.9999694824219,
+    "simPlanH": 180.0,
+    "worldKeysTagPaneWidth": 220.0,
+    "worldKeysAutoSave": true,
+    "worldKeysColumnWidthsV5": "56,160,88,96,220",
+    "worldKeyTagUi": [
+        {
+            "tagId": 0,
+            "height": 388.0,
+            "folded": false
+        }
+    ]
+}
